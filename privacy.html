@@ -112,9 +112,9 @@
       <h2>Data We Access</h2>
       <p>Call to Meet accesses the following data <strong>on your device</strong>:</p>
       <ul>
-        <li><strong>Calendar Events</strong> — Access to your calendar to detect meetings with video call links. The app writes to your calendar only when you ask it to, for example to create an event. Your calendar data stays on your device, except when you choose to pair a Mac with Call to Meet Notch: then the details of your upcoming alarms (title, organizer, call link, time) are sent end-to-end encrypted through Google Cloud Firestore so your Mac can show them. They are encrypted with a key that only your iPhone and the paired Mac hold, so neither we nor Google can read them. You can unpair at any time, which stops the updates.</li>
+        <li><strong>Calendar Events</strong> — Access to your calendar to detect meetings with video call links. The app can also add or change events in your calendar, for example when you create an event from the app. Your calendar data stays on your device, except when you choose to pair a Mac with Call to Meet Notch: then the details of your upcoming alarms (title, organizer, call link, time) are sent end-to-end encrypted through Google Cloud Firestore so your Mac can show them. They are encrypted with a key that only your iPhone and the paired Mac hold, so neither we nor Google can read them. You can unpair at any time, which stops the updates.</li>
         <li><strong>Alarms Without a Calendar Event</strong> — When you set an alarm that is not tied to a calendar event, its time, its optional name and its optional call link are stored on your device. If you paired a Mac, it is included in the same encrypted relay as your other alarms.</li>
-        <li><strong>Pasted Text</strong> — When you tap Paste to set an alarm from a text, the app reads that text on your device to find a time, a time zone and, if there is one, a call link. The pasted text is not stored and is never sent to us or to anyone else. The clipboard is read only when you tap Paste.</li>
+        <li><strong>Pasted Text</strong> — When you tap Paste to set an alarm from a text, the app reads that text on your device to find a time, a time zone and, if there is one, a call link. The app keeps only the time and the call link for the alarm; the rest of the pasted text is not saved, and the text is not sent to us or to Firebase. The clipboard is read only when you tap Paste.</li>
         <li><strong>Notification Preferences</strong> — To send you meeting reminders and alarm notifications.</li>
         <li><strong>Focus Mode Status</strong> — To filter meetings based on your active Focus mode.</li>
       </ul>
@@ -128,8 +128,7 @@
         <li><strong>Other User Content</strong> — The encrypted alarm details of the optional Mac relay described above. Used for app functionality.</li>
       </ul>
       <p>The app declares this data as not linked to your identity and not used for tracking. Analytics events do not carry meeting titles, attendees, notes or call links. Some events carry a technical identifier of a calendar event, in most cases as a hash, or the names of time zones, so that events can be counted once.</p>
-      <p>If you redeem an invitation code, the code and a hash of a random identifier kept on your device are stored in Google Cloud Firestore to count the redemption.</p>
-      <p>Some bonus offers ask you to use Sign in with Apple. If you do, the app receives the email address you choose to share (your own or Apple's private relay address), and when you claim bonus alarms that address is sent with the analytics event that records the claim. A hash of your Apple user identifier is kept in your iCloud so the same bonus cannot be claimed twice.</p>
+      <p>If you redeem an invitation code, the code and a hash of a random identifier kept on your device are stored in Google Cloud Firestore to count the redemption. If you use Sign in with Apple on the invitations screen, the app does not ask for your email address; a hash of your Apple user identifier is kept on your device and in your iCloud so the same bonus cannot be claimed twice.</p>
 
       <h2>Data We Do Not Collect</h2>
       <ul>
@@ -157,9 +156,9 @@
       <h2>Datos a los que accedemos</h2>
       <p>Call to Meet accede a los siguientes datos <strong>en tu dispositivo</strong>:</p>
       <ul>
-        <li><strong>Eventos del calendario</strong> — Acceso a tu calendario para detectar reuniones con enlaces de videollamada. La app solo escribe en tu calendario cuando se lo pides, por ejemplo para crear un evento. Tus datos de calendario permanecen en tu dispositivo, salvo que decidas vincular un Mac con Call to Meet Notch: entonces los detalles de tus próximas alarmas (título, organizador, enlace de la llamada y hora) se envían cifrados de extremo a extremo a través de Google Cloud Firestore para que tu Mac pueda mostrarlos. Se cifran con una clave que solo tienen tu iPhone y el Mac vinculado, así que ni nosotros ni Google podemos leerlos. Puedes desvincular en cualquier momento y las actualizaciones se detienen.</li>
+        <li><strong>Eventos del calendario</strong> — Acceso a tu calendario para detectar reuniones con enlaces de videollamada. La app también puede añadir o modificar eventos en tu calendario, por ejemplo cuando creas un evento desde la app. Tus datos de calendario permanecen en tu dispositivo, salvo que decidas vincular un Mac con Call to Meet Notch: entonces los detalles de tus próximas alarmas (título, organizador, enlace de la llamada y hora) se envían cifrados de extremo a extremo a través de Google Cloud Firestore para que tu Mac pueda mostrarlos. Se cifran con una clave que solo tienen tu iPhone y el Mac vinculado, así que ni nosotros ni Google podemos leerlos. Puedes desvincular en cualquier momento y las actualizaciones se detienen.</li>
         <li><strong>Alarmas sin evento de calendario</strong> — Cuando pones una alarma que no está ligada a un evento del calendario, su hora, su nombre opcional y su enlace de llamada opcional se guardan en tu dispositivo. Si has vinculado un Mac, se incluye en el mismo relé cifrado que tus otras alarmas.</li>
-        <li><strong>Texto pegado</strong> — Cuando tocas Pegar para poner una alarma a partir de un texto, la app lee ese texto en tu dispositivo para encontrar una hora, una zona horaria y, si lo hay, un enlace de llamada. El texto pegado no se guarda y nunca se envía, ni a nosotros ni a nadie. El portapapeles solo se lee cuando tocas Pegar.</li>
+        <li><strong>Texto pegado</strong> — Cuando tocas Pegar para poner una alarma a partir de un texto, la app lee ese texto en tu dispositivo para encontrar una hora, una zona horaria y, si lo hay, un enlace de llamada. La app solo conserva la hora y el enlace de llamada para la alarma; el resto del texto pegado no se guarda, y el texto no se envía ni a nosotros ni a Firebase. El portapapeles solo se lee cuando tocas Pegar.</li>
         <li><strong>Preferencias de notificación</strong> — Para enviarte recordatorios de reuniones y alarmas.</li>
         <li><strong>Estado del modo de concentración</strong> — Para filtrar reuniones según tu modo activo.</li>
       </ul>
@@ -173,8 +172,7 @@
         <li><strong>Otro contenido del usuario</strong> — Los detalles cifrados de las alarmas del relé opcional del Mac descrito arriba. Se usa para el funcionamiento de la app.</li>
       </ul>
       <p>La app declara estos datos como no vinculados a tu identidad y no usados para rastrearte. Los eventos de analíticas no llevan títulos de reuniones, asistentes, notas ni enlaces de llamada. Algunos eventos llevan un identificador técnico de un evento del calendario, en la mayoría de los casos como hash, o nombres de zonas horarias, para poder contar cada evento una sola vez.</p>
-      <p>Si canjeas un código de invitación, el código y un hash de un identificador aleatorio guardado en tu dispositivo se almacenan en Google Cloud Firestore para contar el canje.</p>
-      <p>Algunas ofertas de bonificación te piden usar Iniciar sesión con Apple. Si lo haces, la app recibe la dirección de correo que decidas compartir (la tuya o la dirección de relé privado de Apple), y cuando reclamas alarmas de bonificación esa dirección se envía con el evento de analíticas que registra la reclamación. Un hash de tu identificador de usuario de Apple se guarda en tu iCloud para que la misma bonificación no pueda reclamarse dos veces.</p>
+      <p>Si canjeas un código de invitación, el código y un hash de un identificador aleatorio guardado en tu dispositivo se almacenan en Google Cloud Firestore para contar el canje. Si usas Iniciar sesión con Apple en la pantalla de invitaciones, la app no pide tu dirección de correo; un hash de tu identificador de usuario de Apple se guarda en tu dispositivo y en tu iCloud para que la misma bonificación no pueda reclamarse dos veces.</p>
 
       <h2>Datos que no recopilamos</h2>
       <ul>
@@ -202,9 +200,9 @@
       <h2>アクセスするデータ</h2>
       <p>Call to Meetは以下のデータに<strong>デバイス上で</strong>アクセスします：</p>
       <ul>
-        <li><strong>カレンダーイベント</strong> — ビデオ通話リンクのあるミーティングを検出するためのカレンダーへのアクセス。アプリがカレンダーに書き込むのは、イベントの作成など、ユーザーが操作した場合のみです。カレンダーデータはデバイス上に留まります。ただし、Macを Call to Meet Notch と連携することを選択した場合に限り、今後のアラームの詳細（タイトル、主催者、通話リンク、時刻）が、Macに表示するためにGoogle Cloud Firestoreを通じてエンドツーエンドで暗号化されて送信されます。暗号鍵はiPhoneと連携したMacだけが持つため、当社もGoogleも内容を読み取ることはできません。連携はいつでも解除でき、解除すると更新は停止します。</li>
+        <li><strong>カレンダーイベント</strong> — ビデオ通話リンクのあるミーティングを検出するためのカレンダーへのアクセス。アプリからイベントを作成する場合など、アプリがカレンダーにイベントを追加または変更することもあります。カレンダーデータはデバイス上に留まります。ただし、Macを Call to Meet Notch と連携することを選択した場合に限り、今後のアラームの詳細（タイトル、主催者、通話リンク、時刻）が、Macに表示するためにGoogle Cloud Firestoreを通じてエンドツーエンドで暗号化されて送信されます。暗号鍵はiPhoneと連携したMacだけが持つため、当社もGoogleも内容を読み取ることはできません。連携はいつでも解除でき、解除すると更新は停止します。</li>
         <li><strong>カレンダーイベントのないアラーム</strong> — カレンダーイベントに紐づかないアラームを設定すると、その時刻、任意の名前、任意の通話リンクがデバイス上に保存されます。Macを連携している場合は、他のアラームと同じ暗号化された中継に含まれます。</li>
-        <li><strong>ペーストしたテキスト</strong> — テキストからアラームを設定するために「ペースト」をタップすると、アプリはそのテキストをデバイス上で読み取り、時刻、タイムゾーン、および通話リンク（ある場合）を探します。ペーストしたテキストは保存されず、当社にも第三者にも送信されることはありません。クリップボードを読み取るのは「ペースト」をタップしたときだけです。</li>
+        <li><strong>ペーストしたテキスト</strong> — テキストからアラームを設定するために「ペースト」をタップすると、アプリはそのテキストをデバイス上で読み取り、時刻、タイムゾーン、および通話リンク（ある場合）を探します。アプリがアラームのために保持するのは時刻と通話リンクだけで、ペーストしたテキストのそれ以外の部分は保存されず、テキストが当社やFirebaseに送信されることもありません。クリップボードを読み取るのは「ペースト」をタップしたときだけです。</li>
         <li><strong>通知設定</strong> — ミーティングリマインダーとアラーム通知の送信用。</li>
         <li><strong>集中モードの状態</strong> — アクティブな集中モードに基づいてミーティングをフィルタリング。</li>
       </ul>
@@ -218,8 +216,7 @@
         <li><strong>その他のユーザーコンテンツ</strong> — 上記のオプションのMac中継で送られる、暗号化されたアラームの詳細。アプリの機能のために使用します。</li>
       </ul>
       <p>アプリはこれらのデータを、ユーザーの身元に関連付けられず、トラッキングに使用されないものとして申告しています。分析イベントには、ミーティングのタイトル、参加者、メモ、通話リンクは含まれません。一部のイベントには、イベントを重複なく数えるために、カレンダーイベントの技術的な識別子（ほとんどの場合はハッシュ）やタイムゾーン名が含まれます。</p>
-      <p>招待コードを利用すると、その利用を数えるために、コードと、デバイスに保存されたランダムな識別子のハッシュがGoogle Cloud Firestoreに保存されます。</p>
-      <p>一部の特典では「Appleでサインイン」の利用を求められます。利用した場合、アプリは共有を選択したメールアドレス（ご自身のアドレスまたはAppleの非公開リレーアドレス）を受け取り、特典のアラームを受け取る際に、その記録用の分析イベントとともにそのアドレスが送信されます。同じ特典を二重に受け取れないよう、AppleのユーザーIDのハッシュがお使いのiCloudに保存されます。</p>
+      <p>招待コードを利用すると、その利用を数えるために、コードと、デバイスに保存されたランダムな識別子のハッシュがGoogle Cloud Firestoreに保存されます。招待の画面で「Appleでサインイン」を利用する場合、アプリはメールアドレスを要求しません。同じ特典を二重に受け取れないよう、AppleのユーザーIDのハッシュがデバイスとお使いのiCloudに保存されます。</p>
 
       <h2>収集しないデータ</h2>
       <ul>
