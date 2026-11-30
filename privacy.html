@@ -104,26 +104,39 @@
     <!-- English -->
     <div data-i18n="en">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: October 2026</p>
+      <p class="updated">Last updated: November 2026</p>
 
       <h2>Overview</h2>
-      <p>Call to Meet is designed with your privacy in mind. We do not collect, store, or share any personal data.</p>
+      <p>Call to Meet is designed with your privacy in mind. Your calendar, your meetings and the text you paste are handled on your device. The app does send usage and diagnostic data to Google Firebase, as described under Analytics and Diagnostics below. The app shows no ads and does not track you across other apps or websites.</p>
 
       <h2>Data We Access</h2>
-      <p>Call to Meet accesses the following data <strong>locally on your device only</strong>:</p>
+      <p>Call to Meet accesses the following data <strong>on your device</strong>:</p>
       <ul>
-        <li><strong>Calendar Events</strong> — Read-only access to detect meetings with video call links. Your calendar data stays on your device, except when you choose to pair a Mac with Call to Meet Notch: then the details of your upcoming alarms (title, organizer, call link, time) are sent end-to-end encrypted through Google Cloud Firestore so your Mac can show them. They are encrypted with a key that only your iPhone and the paired Mac hold, so neither we nor Google can read them. You can unpair at any time, which stops the updates.</li>
+        <li><strong>Calendar Events</strong> — Access to your calendar to detect meetings with video call links. The app writes to your calendar only when you ask it to, for example to create an event. Your calendar data stays on your device, except when you choose to pair a Mac with Call to Meet Notch: then the details of your upcoming alarms (title, organizer, call link, time) are sent end-to-end encrypted through Google Cloud Firestore so your Mac can show them. They are encrypted with a key that only your iPhone and the paired Mac hold, so neither we nor Google can read them. You can unpair at any time, which stops the updates.</li>
+        <li><strong>Alarms Without a Calendar Event</strong> — When you set an alarm that is not tied to a calendar event, its time, its optional name and its optional call link are stored on your device. If you paired a Mac, it is included in the same encrypted relay as your other alarms.</li>
+        <li><strong>Pasted Text</strong> — When you tap Paste to set an alarm from a text, the app reads that text on your device to find a time, a time zone and, if there is one, a call link. The pasted text is not stored and is never sent to us or to anyone else. The clipboard is read only when you tap Paste.</li>
         <li><strong>Notification Preferences</strong> — To send you meeting reminders and alarm notifications.</li>
         <li><strong>Focus Mode Status</strong> — To filter meetings based on your active Focus mode.</li>
       </ul>
 
+      <h2>Analytics and Diagnostics</h2>
+      <p>The app uses Google Firebase (Google Analytics for Firebase, Crashlytics and Remote Config) to understand how the app is used, to find and fix failures and to switch features on or off. This is what the app declares to Apple in its privacy manifest:</p>
+      <ul>
+        <li><strong>Product Interaction</strong> — Events about how the app is used: for example that an alarm was created, fired or snoozed, that a permission was granted or denied, that a screen was opened, and counts such as how many of today's events have a call link. Used for analytics and for app functionality.</li>
+        <li><strong>Device ID</strong> — The identifier Firebase creates for this installation of the app, and a hash of a random installation identifier created by the app. The app does not use the advertising identifier. Used for analytics and for app functionality.</li>
+        <li><strong>Crash Data</strong> — Crash and error reports sent through Firebase Crashlytics. Used for app functionality.</li>
+        <li><strong>Other User Content</strong> — The encrypted alarm details of the optional Mac relay described above. Used for app functionality.</li>
+      </ul>
+      <p>The app declares this data as not linked to your identity and not used for tracking. Analytics events do not carry meeting titles, attendees, notes or call links. Some events carry a technical identifier of a calendar event, in most cases as a hash, or the names of time zones, so that events can be counted once.</p>
+      <p>If you redeem an invitation code, the code and a hash of a random identifier kept on your device are stored in Google Cloud Firestore to count the redemption.</p>
+      <p>Some bonus offers ask you to use Sign in with Apple. If you do, the app receives the email address you choose to share (your own or Apple's private relay address), and when you claim bonus alarms that address is sent with the analytics event that records the claim. A hash of your Apple user identifier is kept in your iCloud so the same bonus cannot be claimed twice.</p>
+
       <h2>Data We Do Not Collect</h2>
       <ul>
-        <li>No personal information</li>
-        <li>No analytics or tracking</li>
+        <li>No advertising and no tracking across other apps or websites</li>
         <li>No meeting content or call recordings</li>
         <li>No location data</li>
-        <li>No data shared with third parties. The optional Mac relay is handled by Google Cloud Firestore as a technical processor and only ever sees encrypted data.</li>
+        <li>No data sold, and none shared for advertising. The analytics and diagnostics above are processed by Google Firebase. The optional Mac relay is handled by Google Cloud Firestore as a technical processor and only ever sees encrypted data.</li>
       </ul>
 
       <h2>Subscriptions</h2>
@@ -136,26 +149,39 @@
     <!-- Spanish -->
     <div data-i18n="es">
       <h1>Política de Privacidad</h1>
-      <p class="updated">Última actualización: octubre 2026</p>
+      <p class="updated">Última actualización: noviembre 2026</p>
 
       <h2>Resumen</h2>
-      <p>Call to Meet está diseñado pensando en tu privacidad. No recopilamos, almacenamos ni compartimos ningún dato personal.</p>
+      <p>Call to Meet está diseñado pensando en tu privacidad. Tu calendario, tus reuniones y el texto que pegas se tratan en tu dispositivo. La app sí envía datos de uso y de diagnóstico a Google Firebase, como se describe más abajo en Analíticas y diagnóstico. La app no muestra anuncios y no te rastrea en otras apps ni sitios web.</p>
 
       <h2>Datos a los que accedemos</h2>
-      <p>Call to Meet accede a los siguientes datos <strong>solo localmente en tu dispositivo</strong>:</p>
+      <p>Call to Meet accede a los siguientes datos <strong>en tu dispositivo</strong>:</p>
       <ul>
-        <li><strong>Eventos del calendario</strong> — Acceso de solo lectura para detectar reuniones con enlaces de videollamada. Tus datos de calendario permanecen en tu dispositivo, salvo que decidas vincular un Mac con Call to Meet Notch: entonces los detalles de tus próximas alarmas (título, organizador, enlace de la llamada y hora) se envían cifrados de extremo a extremo a través de Google Cloud Firestore para que tu Mac pueda mostrarlos. Se cifran con una clave que solo tienen tu iPhone y el Mac vinculado, así que ni nosotros ni Google podemos leerlos. Puedes desvincular en cualquier momento y las actualizaciones se detienen.</li>
+        <li><strong>Eventos del calendario</strong> — Acceso a tu calendario para detectar reuniones con enlaces de videollamada. La app solo escribe en tu calendario cuando se lo pides, por ejemplo para crear un evento. Tus datos de calendario permanecen en tu dispositivo, salvo que decidas vincular un Mac con Call to Meet Notch: entonces los detalles de tus próximas alarmas (título, organizador, enlace de la llamada y hora) se envían cifrados de extremo a extremo a través de Google Cloud Firestore para que tu Mac pueda mostrarlos. Se cifran con una clave que solo tienen tu iPhone y el Mac vinculado, así que ni nosotros ni Google podemos leerlos. Puedes desvincular en cualquier momento y las actualizaciones se detienen.</li>
+        <li><strong>Alarmas sin evento de calendario</strong> — Cuando pones una alarma que no está ligada a un evento del calendario, su hora, su nombre opcional y su enlace de llamada opcional se guardan en tu dispositivo. Si has vinculado un Mac, se incluye en el mismo relé cifrado que tus otras alarmas.</li>
+        <li><strong>Texto pegado</strong> — Cuando tocas Pegar para poner una alarma a partir de un texto, la app lee ese texto en tu dispositivo para encontrar una hora, una zona horaria y, si lo hay, un enlace de llamada. El texto pegado no se guarda y nunca se envía, ni a nosotros ni a nadie. El portapapeles solo se lee cuando tocas Pegar.</li>
         <li><strong>Preferencias de notificación</strong> — Para enviarte recordatorios de reuniones y alarmas.</li>
         <li><strong>Estado del modo de concentración</strong> — Para filtrar reuniones según tu modo activo.</li>
       </ul>
 
+      <h2>Analíticas y diagnóstico</h2>
+      <p>La app usa Google Firebase (Google Analytics para Firebase, Crashlytics y Remote Config) para entender cómo se usa la app, encontrar y corregir fallos y activar o desactivar funciones. Esto es lo que la app declara a Apple en su manifiesto de privacidad:</p>
+      <ul>
+        <li><strong>Interacción con el producto</strong> — Eventos sobre cómo se usa la app: por ejemplo, que una alarma se creó, sonó o se pospuso, que un permiso se concedió o se denegó, que se abrió una pantalla, y recuentos como cuántos eventos de hoy tienen enlace de llamada. Se usa para analíticas y para el funcionamiento de la app.</li>
+        <li><strong>ID de dispositivo</strong> — El identificador que Firebase crea para esta instalación de la app y un hash de un identificador de instalación aleatorio creado por la app. La app no usa el identificador de publicidad. Se usa para analíticas y para el funcionamiento de la app.</li>
+        <li><strong>Datos de fallos</strong> — Informes de fallos y errores enviados mediante Firebase Crashlytics. Se usan para el funcionamiento de la app.</li>
+        <li><strong>Otro contenido del usuario</strong> — Los detalles cifrados de las alarmas del relé opcional del Mac descrito arriba. Se usa para el funcionamiento de la app.</li>
+      </ul>
+      <p>La app declara estos datos como no vinculados a tu identidad y no usados para rastrearte. Los eventos de analíticas no llevan títulos de reuniones, asistentes, notas ni enlaces de llamada. Algunos eventos llevan un identificador técnico de un evento del calendario, en la mayoría de los casos como hash, o nombres de zonas horarias, para poder contar cada evento una sola vez.</p>
+      <p>Si canjeas un código de invitación, el código y un hash de un identificador aleatorio guardado en tu dispositivo se almacenan en Google Cloud Firestore para contar el canje.</p>
+      <p>Algunas ofertas de bonificación te piden usar Iniciar sesión con Apple. Si lo haces, la app recibe la dirección de correo que decidas compartir (la tuya o la dirección de relé privado de Apple), y cuando reclamas alarmas de bonificación esa dirección se envía con el evento de analíticas que registra la reclamación. Un hash de tu identificador de usuario de Apple se guarda en tu iCloud para que la misma bonificación no pueda reclamarse dos veces.</p>
+
       <h2>Datos que no recopilamos</h2>
       <ul>
-        <li>Sin información personal</li>
-        <li>Sin analíticas ni seguimiento</li>
+        <li>Sin publicidad y sin rastreo en otras apps ni sitios web</li>
         <li>Sin contenido de reuniones ni grabaciones</li>
         <li>Sin datos de ubicación</li>
-        <li>Sin datos compartidos con terceros. El relé opcional del Mac lo gestiona Google Cloud Firestore como encargado técnico y solo ve datos cifrados.</li>
+        <li>Sin venta de datos y sin compartirlos con fines publicitarios. Las analíticas y el diagnóstico anteriores los procesa Google Firebase. El relé opcional del Mac lo gestiona Google Cloud Firestore como encargado técnico y solo ve datos cifrados.</li>
       </ul>
 
       <h2>Suscripciones</h2>
@@ -168,26 +194,39 @@
     <!-- Japanese -->
     <div data-i18n="ja">
       <h1>プライバシーポリシー</h1>
-      <p class="updated">最終更新: 2026年10月</p>
+      <p class="updated">最終更新: 2026年11月</p>
 
       <h2>概要</h2>
-      <p>Call to Meetはプライバシーを重視して設計されています。個人データの収集、保存、共有は一切行いません。</p>
+      <p>Call to Meetはプライバシーを重視して設計されています。カレンダー、ミーティング、ペーストしたテキストはデバイス上で処理されます。一方で、下記の「分析と診断」に記載のとおり、アプリは利用状況と診断のデータをGoogle Firebaseに送信します。アプリは広告を表示せず、他社のアプリやウェブサイトをまたいでユーザーを追跡することもありません。</p>
 
       <h2>アクセスするデータ</h2>
-      <p>Call to Meetは以下のデータに<strong>デバイス上でのみ</strong>アクセスします：</p>
+      <p>Call to Meetは以下のデータに<strong>デバイス上で</strong>アクセスします：</p>
       <ul>
-        <li><strong>カレンダーイベント</strong> — ビデオ通話リンクのあるミーティングを検出するための読み取り専用アクセス。カレンダーデータはデバイス上に留まります。ただし、Macを Call to Meet Notch と連携することを選択した場合に限り、今後のアラームの詳細（タイトル、主催者、通話リンク、時刻）が、Macに表示するためにGoogle Cloud Firestoreを通じてエンドツーエンドで暗号化されて送信されます。暗号鍵はiPhoneと連携したMacだけが持つため、当社もGoogleも内容を読み取ることはできません。連携はいつでも解除でき、解除すると更新は停止します。</li>
+        <li><strong>カレンダーイベント</strong> — ビデオ通話リンクのあるミーティングを検出するためのカレンダーへのアクセス。アプリがカレンダーに書き込むのは、イベントの作成など、ユーザーが操作した場合のみです。カレンダーデータはデバイス上に留まります。ただし、Macを Call to Meet Notch と連携することを選択した場合に限り、今後のアラームの詳細（タイトル、主催者、通話リンク、時刻）が、Macに表示するためにGoogle Cloud Firestoreを通じてエンドツーエンドで暗号化されて送信されます。暗号鍵はiPhoneと連携したMacだけが持つため、当社もGoogleも内容を読み取ることはできません。連携はいつでも解除でき、解除すると更新は停止します。</li>
+        <li><strong>カレンダーイベントのないアラーム</strong> — カレンダーイベントに紐づかないアラームを設定すると、その時刻、任意の名前、任意の通話リンクがデバイス上に保存されます。Macを連携している場合は、他のアラームと同じ暗号化された中継に含まれます。</li>
+        <li><strong>ペーストしたテキスト</strong> — テキストからアラームを設定するために「ペースト」をタップすると、アプリはそのテキストをデバイス上で読み取り、時刻、タイムゾーン、および通話リンク（ある場合）を探します。ペーストしたテキストは保存されず、当社にも第三者にも送信されることはありません。クリップボードを読み取るのは「ペースト」をタップしたときだけです。</li>
         <li><strong>通知設定</strong> — ミーティングリマインダーとアラーム通知の送信用。</li>
         <li><strong>集中モードの状態</strong> — アクティブな集中モードに基づいてミーティングをフィルタリング。</li>
       </ul>
 
+      <h2>分析と診断</h2>
+      <p>アプリは、利用状況の把握、不具合の発見と修正、機能のオン・オフの切り替えのために、Google Firebase（Google Analytics for Firebase、Crashlytics、Remote Config）を使用します。アプリがプライバシーマニフェストでAppleに申告している内容は次のとおりです：</p>
+      <ul>
+        <li><strong>製品の操作</strong> — アプリの使われ方に関するイベント。たとえば、アラームが作成された・鳴った・スヌーズされたこと、権限が許可または拒否されたこと、画面が開かれたこと、今日のイベントのうち通話リンクがある件数などの集計。分析とアプリの機能のために使用します。</li>
+        <li><strong>デバイスID</strong> — Firebaseがこのアプリのインストールごとに作成する識別子と、アプリが作成するランダムなインストール識別子のハッシュ。アプリは広告識別子を使用しません。分析とアプリの機能のために使用します。</li>
+        <li><strong>クラッシュデータ</strong> — Firebase Crashlyticsを通じて送信されるクラッシュおよびエラーのレポート。アプリの機能のために使用します。</li>
+        <li><strong>その他のユーザーコンテンツ</strong> — 上記のオプションのMac中継で送られる、暗号化されたアラームの詳細。アプリの機能のために使用します。</li>
+      </ul>
+      <p>アプリはこれらのデータを、ユーザーの身元に関連付けられず、トラッキングに使用されないものとして申告しています。分析イベントには、ミーティングのタイトル、参加者、メモ、通話リンクは含まれません。一部のイベントには、イベントを重複なく数えるために、カレンダーイベントの技術的な識別子（ほとんどの場合はハッシュ）やタイムゾーン名が含まれます。</p>
+      <p>招待コードを利用すると、その利用を数えるために、コードと、デバイスに保存されたランダムな識別子のハッシュがGoogle Cloud Firestoreに保存されます。</p>
+      <p>一部の特典では「Appleでサインイン」の利用を求められます。利用した場合、アプリは共有を選択したメールアドレス（ご自身のアドレスまたはAppleの非公開リレーアドレス）を受け取り、特典のアラームを受け取る際に、その記録用の分析イベントとともにそのアドレスが送信されます。同じ特典を二重に受け取れないよう、AppleのユーザーIDのハッシュがお使いのiCloudに保存されます。</p>
+
       <h2>収集しないデータ</h2>
       <ul>
-        <li>個人情報の収集なし</li>
-        <li>分析やトラッキングなし</li>
+        <li>広告なし、他社のアプリやウェブサイトをまたぐトラッキングなし</li>
         <li>ミーティング内容や通話録音なし</li>
         <li>位置情報の収集なし</li>
-        <li>第三者へのデータ共有なし。オプションのMac中継はGoogle Cloud Firestoreが技術的な処理者として扱い、暗号化されたデータのみを扱います。</li>
+        <li>データの販売なし、広告目的での共有なし。上記の分析と診断はGoogle Firebaseが処理します。オプションのMac中継はGoogle Cloud Firestoreが技術的な処理者として扱い、暗号化されたデータのみを扱います。</li>
       </ul>
 
       <h2>サブスクリプション</h2>
